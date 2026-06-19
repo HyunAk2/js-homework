@@ -224,14 +224,12 @@ app.delete("/students/:id", async function (request, response, next) {
   try {
     // TODO:
     // 1. id를 검사합니다.
-      const id = Number(request.params.id);
+      const id = isIntegerId(request.params.id);
       
-      if(!Number.isInteger(id)){
-        response.status(400).json({
-          message: "id는 숫자여야합니다",
-        })
-        return
-      }
+      if (id === null) {
+        response.status(400);
+        return;
+        }
     // 2. 삭제할 학생이 있는지 먼저 조회합니다.
       const [rows] = await pool.query(
         "SELECT id,name,score FROM students WHERE id = ?",
